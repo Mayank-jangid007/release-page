@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::selection {
+  background: #e63a22;
+  color: #f5f1e8;
+}
+
+/* Red marquee band — the strip scrolls forever, content is duplicated
+   in the markup so the -50% loop is seamless. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-scroll 20s linear infinite;
+  will-change: transform;
+}
+
+/* Equalizer bars in the player — they dance only while the track plays
+   (the .eq-paused class freezes them mid-pose when paused). */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.eq-paused .eq-bar {
+  animation-play-state: paused;
+}
+
+/* Slow rotation for the "OUT NOW" circular stamp on the cover. */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
